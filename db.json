@@ -1,0 +1,15 @@
+{
+  "produits": [
+    {
+      "id": "1782767408988",
+      "nom": "VESTE",
+      "description": "VESTE PARFAITE POUR LE TRAVAILLE",
+      "prix": "5000",
+      "categorie": "Homme",
+      "emoji": "",
+      "photo": "/images/1782767408969.png",
+      "disponible": true
+    }
+  ],
+  "commandes": []
+}

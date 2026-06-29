@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DST Shop - Ensembles & Complets</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Georgia', serif; }
+        body { background-color: #0a0a0a; color: #f0f0f0; }
+
+        nav {
+            background-color: #111;
+            border-bottom: 2px solid #c9a84c;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-size: 28px; font-weight: bold; color: #c9a84c; letter-spacing: 3px; }
+
+        .nav-links a {
+            color: #f0f0f0;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: #c9a84c; }
+
+        .panier-btn {
+            background: none;
+            border: 2px solid #c9a84c;
+            color: #c9a84c;
+            padding: 8px 18px;
+            cursor: pointer;
+            font-size: 15px;
+            border-radius: 5px;
+            margin-left: 25px;
+            transition: all 0.3s;
+        }
+
+        .panier-btn:hover { background-color: #c9a84c22; }
+
+        .panier-count {
+            background: #c9a84c;
+            color: #000;
+            border-radius: 50%;
+            padding: 1px 6px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+            border-bottom: 1px solid #c9a84c33;
+        }
+
+        .hero h1 { font-size: 48px; color: #c9a84c; margin-bottom: 15px; letter-spacing: 5px; }
+        .hero p { font-size: 18px; color: #aaa; margin-bottom: 30px; }
+
+        .hero button {
+            background-color: #c9a84c;
+            color: #000;
+            border: none;
+            padding: 14px 35px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            letter-spacing: 2px;
+            transition: background 0.3s;
+        }
+
+        .hero button:hover { background-color: #e0c06a; }
+
+        /* FILTRES CATEGORIES */
+        .filtres {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 30px 20px 10px;
+            flex-wrap: wrap;
+        }
+
+        .filtre-btn {
+            background: transparent;
+            border: 1px solid #c9a84c55;
+            color: #aaa;
+            padding: 8px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .filtre-btn:hover,
+        .filtre-btn.actif {
+            background: #c9a84c;
+            color: #000;
+            border-color: #c9a84c;
+            font-weight: bold;
+        }
+
+        .section-title {
+            text-align: center;
+            padding: 30px 20px 10px;
+            font-size: 28px;
+            color: #c9a84c;
+            letter-spacing: 3px;
+        }
+
+        .products {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 30px 40px 60px;
+            min-height: 200px;
+        }
+
+        .card {
+            background-color: #1a1a1a;
+            border: 1px solid #c9a84c44;
+            width: 280px;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card:hover { transform: translateY(-8px); border-color: #c9a84c; }
+
+        .card-photo {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .card-emoji {
+            width: 100%;
+            height: 300px;
+            background: #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        .card-info { padding: 18px; }
+        .card-info h3 { font-size: 18px; color: #f0f0f0; margin-bottom: 5px; }
+        .card-info p { font-size: 14px; color: #888; margin-bottom: 8px; }
+
+        .card-info .categorie {
+            display: inline-block;
+            background: #c9a84c22;
+            color: #c9a84c;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .card-info .prix { font-size: 20px; color: #c9a84c; font-weight: bold; margin-bottom: 15px; }
+
+        .card-buttons { display: flex; gap: 8px; }
+
+        .btn-panier {
+            flex: 1;
+            background-color: transparent;
+            color: #c9a84c;
+            border: 2px solid #c9a84c;
+            padding: 10px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .btn-panier:hover { background-color: #c9a84c22; }
+
+        .btn-commander {
+            flex: 1;
+            background-color: #c9a84c;
+            color: #000;
+            border: none;
+            padding: 10px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .btn-commander:hover { background-color: #e0c06a; }
+
+        /* PANIER SIDEBAR */
+        .panier-sidebar {
+            position: fixed;
+            top: 0; right: -420px;
+            width: 400px;
+            height: 100%;
+            background: #111;
+            border-left: 2px solid #c9a84c;
+            z-index: 2000;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panier-sidebar.open { right: 0; }
+
+        .panier-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #c9a84c44;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panier-header h2 { color: #c9a84c; font-size: 20px; }
+
+        .panier-close {
+            background: none;
+            border: none;
+            color: #c9a84c;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .panier-items { flex: 1; overflow-y: auto; padding: 20px 25px; }
+
+        .panier-item {
+            background: #1a1a1a;
+            border: 1px solid #c9a84c33;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panier-item-info h4 { color: #f0f0f0; font-size: 15px; margin-bottom: 5px; }
+        .panier-item-info p { color: #c9a84c; font-size: 14px; }
+
+        .panier-item-suppr {
+            background: none;
+            border: 1px solid #ff4444;
+            color: #ff4444;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .panier-footer {
+            padding: 20px 25px;
+            border-top: 1px solid #c9a84c44;
+        }
+
+        .panier-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .panier-total span:last-child { color: #c9a84c; }
+
+        .btn-commander-panier {
+            width: 100%;
+            background-color: #c9a84c;
+            color: #000;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .btn-commander-panier:hover { background-color: #e0c06a; }
+
+        .panier-vide { text-align: center; color: #555; padding: 40px 20px; font-size: 16px; }
+
+        /* MODALS */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal {
+            background: #1a1a1a;
+            border: 2px solid #c9a84c;
+            border-radius: 10px;
+            padding: 35px;
+            width: 90%;
+            max-width: 450px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal h2 { color: #c9a84c; margin-bottom: 20px; text-align: center; font-size: 22px; }
+
+        .modal input {
+            width: 100%;
+            background: #111;
+            border: 1px solid #c9a84c55;
+            color: #f0f0f0;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        .modal input:focus { outline: none; border-color: #c9a84c; }
+
+        .modal-buttons { display: flex; gap: 10px; margin-top: 10px; }
+
+        .btn-confirmer {
+            flex: 1;
+            background-color: #c9a84c;
+            color: #000;
+            border: none;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .btn-confirmer:hover { background-color: #e0c06a; }
+
+        .btn-annuler {
+            flex: 1;
+            background-color: transparent;
+            color: #c9a84c;
+            border: 2px solid #c9a84c;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .chargement { text-align: center; color: #555; padding: 40px; font-size: 16px; }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #c9a84c;
+            color: #000;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 9999;
+        }
+
+        .toast.show { opacity: 1; }
+
+        footer {
+            background-color: #111;
+            border-top: 2px solid #c9a84c;
+            text-align: center;
+            padding: 25px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        footer span { color: #c9a84c; }
+
+        @media (max-width: 600px) {
+            nav { padding: 15px 20px; }
+            .logo { font-size: 20px; }
+            .panier-sidebar { width: 100%; right: -100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">DST SHOP</div>
+        <div class="nav-links">
+            <a href="#">Accueil</a>
+            <a href="#">Contact</a>
+            <button class="panier-btn" onclick="ouvrirPanier()">
+                🛒 Panier <span class="panier-count" id="panierCount">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1>DST SHOP</h1>
+        <p>Élégance & Style — Des ensembles pour toutes les occasions</p>
+        <button onclick="document.querySelector('.products').scrollIntoView({behavior:'smooth'})">Voir la collection</button>
+    </div>
+
+    <h2 class="section-title">✨ NOTRE COLLECTION</h2>
+
+    <div class="filtres">
+        <button class="filtre-btn actif" onclick="filtrer('Tous', this)">Tous</button>
+        <button class="filtre-btn" onclick="filtrer('Complets', this)">👔 Complets</button>
+        <button class="filtre-btn" onclick="filtrer('Chaussures', this)">👟 Chaussures</button>
+        <button class="filtre-btn" onclick="filtrer('Accessoires', this)">👜 Accessoires</button>
+        <button class="filtre-btn" onclick="filtrer('Femme', this)">👗 Femme</button>
+        <button class="filtre-btn" onclick="filtrer('Homme', this)">🧥 Homme</button>
+    </div>
+
+    <div class="products" id="listeProduits">
+        <div class="chargement">Chargement des produits...</div>
+    </div>
+
+    <!-- PANIER SIDEBAR -->
+    <div class="panier-sidebar" id="panierSidebar">
+        <div class="panier-header">
+            <h2>🛒 Mon Panier</h2>
+            <button class="panier-close" onclick="fermerPanier()">✕</button>
+        </div>
+        <div class="panier-items" id="panierItems">
+            <div class="panier-vide">Votre panier est vide 🛒</div>
+        </div>
+        <div class="panier-footer">
+            <div class="panier-total">
+                <span>Total :</span>
+                <span id="panierTotal">0 FCFA</span>
+            </div>
+            <button class="btn-commander-panier" onclick="commanderPanier()">✅ Commander via WhatsApp</button>
+        </div>
+    </div>
+
+    <!-- MODAL COMMANDE RAPIDE -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <h2>⚡ Commande Rapide</h2>
+            <p style="color:#aaa; text-align:center; margin-bottom:20px; font-size:14px;">Article : <span id="nomProduit" style="color:#c9a84c;"></span></p>
+            <input type="text" id="nomClient" placeholder="Votre nom complet" />
+            <input type="tel" id="telClient" placeholder="Votre numéro de téléphone" />
+            <input type="text" id="adresseClient" placeholder="Votre adresse de livraison" />
+            <input type="text" id="tailleClient" placeholder="Votre taille (S, M, L, XL, XXL)" />
+            <div class="modal-buttons">
+                <button class="btn-annuler" onclick="fermerCommande()">Annuler</button>
+                <button class="btn-confirmer" onclick="confirmerCommande()">✅ WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL COMMANDE PANIER -->
+    <div class="modal-overlay" id="modalPanierOverlay">
+        <div class="modal">
+            <h2>🛒 Commander mon Panier</h2>
+            <input type="text" id="nomClientPanier" placeholder="Votre nom complet" />
+            <input type="tel" id="telClientPanier" placeholder="Votre numéro de téléphone" />
+            <input type="text" id="adresseClientPanier" placeholder="Votre adresse de livraison" />
+            <div class="modal-buttons">
+                <button class="btn-annuler" onclick="fermerModalPanier()">Annuler</button>
+                <button class="btn-confirmer" onclick="confirmerCommandePanier()">✅ WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <footer>
+        <p>© 2025 <span>DST SHOP</span> — Tous droits réservés</p>
+    </footer>
+
+    <script>
+        let panier = [];
+        let tousLesProduits = [];
+        let produitSelectionne = '';
+        let prixSelectionne = '';
+        const WHATSAPP = '22507073431 86'.replace(/\s/g, '');
+
+        function afficherToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        async function chargerProduits() {
+            const res = await fetch('/api/produits');
+            tousLesProduits = await res.json();
+            afficherProduits(tousLesProduits);
+        }
+
+        function afficherProduits(produits) {
+            const container = document.getElementById('listeProduits');
+            if (produits.length === 0) {
+                container.innerHTML = '<div class="chargement">Aucun produit disponible pour le moment</div>';
+                return;
+            }
+
+            container.innerHTML = produits.map(p => `
+                <div class="card">
+                    ${p.photo
+                        ? `<img class="card-photo" src="${p.photo}" alt="${p.nom}" />`
+                        : `<div class="card-emoji">${p.emoji || '👔'}</div>`
+                    }
+                    <div class="card-info">
+                        <span class="categorie">${p.categorie}</span>
+                        <h3>${p.nom}</h3>
+                        <p>${p.description}</p>
+                        <div class="prix">${Number(p.prix).toLocaleString('fr-FR')} FCFA</div>
+                        <div class="card-buttons">
+                            <button class="btn-panier" onclick="ajouterAuPanier('${p.nom}', '${Number(p.prix).toLocaleString('fr-FR')} FCFA', ${p.prix})">🛒 Panier</button>
+                            <button class="btn-commander" onclick="ouvrirCommande('${p.nom}', '${Number(p.prix).toLocaleString('fr-FR')} FCFA')">⚡ Commander</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filtrer(categorie, btn) {
+            document.querySelectorAll('.filtre-btn').forEach(b => b.classList.remove('actif'));
+            btn.classList.add('actif');
+            if (categorie === 'Tous') {
+                afficherProduits(tousLesProduits);
+            } else {
+                afficherProduits(tousLesProduits.filter(p => p.categorie === categorie));
+            }
+        }
+
+        // PANIER
+        function ajouterAuPanier(nom, prix, prixNum) {
+            panier.push({ nom, prix, prixNum });
+            majPanier();
+            afficherToast('✅ ' + nom + ' ajouté au panier !');
+        }
+
+        function supprimerDuPanier(index) {
+            panier.splice(index, 1);
+            majPanier();
+        }
+
+        function majPanier() {
+            document.getElementById('panierCount').textContent = panier.length;
+            const total = panier.reduce((acc, item) => acc + item.prixNum, 0);
+            document.getElementById('panierTotal').textContent = total.toLocaleString('fr-FR') + ' FCFA';
+
+            const container = document.getElementById('panierItems');
+            if (panier.length === 0) {
+                container.innerHTML = '<div class="panier-vide">Votre panier est vide 🛒</div>';
+                return;
+            }
+
+            container.innerHTML = panier.map((item, i) => `
+                <div class="panier-item">
+                    <div class="panier-item-info">
+                        <h4>${item.nom}</h4>
+                        <p>${item.prix}</p>
+                    </div>
+                    <button class="panier-item-suppr" onclick="supprimerDuPanier(${i})">🗑️</button>
+                </div>
+            `).join('');
+        }
+
+        function ouvrirPanier() { document.getElementById('panierSidebar').classList.add('open'); }
+        function fermerPanier() { document.getElementById('panierSidebar').classList.remove('open'); }
+
+        function commanderPanier() {
+            if (panier.length === 0) { afficherToast('⚠️ Votre panier est vide !'); return; }
+            fermerPanier();
+            document.getElementById('modalPanierOverlay').classList.add('active');
+        }
+
+        function fermerModalPanier() { document.getElementById('modalPanierOverlay').classList.remove('active'); }
+
+        function confirmerCommandePanier() {
+            const nom = document.getElementById('nomClientPanier').value.trim();
+            const tel = document.getElementById('telClientPanier').value.trim();
+            const adresse = document.getElementById('adresseClientPanier').value.trim();
+
+            if (!nom || !tel || !adresse) { alert('⚠️ Veuillez remplir tous les champs !'); return; }
+
+            const articles = panier.map((item, i) => `${i+1}. ${item.nom} — ${item.prix}`).join('\n');
+            const total = panier.reduce((acc, item) => acc + item.prixNum, 0);
+
+            const message = `🛒 *NOUVELLE COMMANDE DST SHOP*
+----------------------------
+📦 *Articles :*
+${articles}
+----------------------------
+💰 *Total :* ${total.toLocaleString('fr-FR')} FCFA
+----------------------------
+👤 *Client :* ${nom}
+📞 *Téléphone :* ${tel}
+📍 *Adresse :* ${adresse}
+----------------------------
+Merci pour votre commande ! ✅`;
+
+            window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`, '_blank');
+            panier = [];
+            majPanier();
+            fermerModalPanier();
+        }
+
+        // COMMANDE RAPIDE
+        function ouvrirCommande(nom, prix) {
+            produitSelectionne = nom;
+            prixSelectionne = prix;
+            document.getElementById('nomProduit').textContent = nom + ' — ' + prix;
+            document.getElementById('modalOverlay').classList.add('active');
+        }
+
+        function fermerCommande() {
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.getElementById('nomClient').value = '';
+            document.getElementById('telClient').value = '';
+            document.getElementById('adresseClient').value = '';
+            document.getElementById('tailleClient').value = '';
+        }
+
+        function confirmerCommande() {
+            const nom = document.getElementById('nomClient').value.trim();
+            const tel = document.getElementById('telClient').value.trim();
+            const adresse = document.getElementById('adresseClient').value.trim();
+            const taille = document.getElementById('tailleClient').value.trim();
+
+            if (!nom || !tel || !adresse || !taille) { alert('⚠️ Veuillez remplir tous les champs !'); return; }
+
+            const message = `🛒 *NOUVELLE COMMANDE DST SHOP*
+----------------------------
+👔 *Article :* ${produitSelectionne}
+💰 *Prix :* ${prixSelectionne}
+📏 *Taille :* ${taille}
+----------------------------
+👤 *Client :* ${nom}
+📞 *Téléphone :* ${tel}
+📍 *Adresse :* ${adresse}
+----------------------------
+Merci pour votre commande ! ✅`;
+
+            window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`, '_blank');
+            fermerCommande();
+        }
+
+        chargerProduits();
+    </script>
+
+</body>
+</html>
